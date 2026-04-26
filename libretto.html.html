@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Infostud3.0 - Libretto Esami</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3eef0;
+    margin: 0;
+}
+header {
+    background-color: #4b0f1a;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.12);
+}
+a {
+    color: #4b0f1a;
+    text-decoration: none;
+    font-weight: bold;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+th {
+    background-color: #f2e6e8;
+}
+.grade {
+    font-weight: bold;
+    color: #1b7f3a;
+}
+.summary {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f2f3;
+    border-radius: 6px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Libretto Esami</h1>
+</header>
+
+<div class="container">
+    <a href="index.html">← Torna alla Home</a>
+
+    <table id="gradesTable">
+        <tr><th>Corso</th><th>Voto</th><th>CFU</th></tr>
+        <tr><td>Basi molecolari della vita</td><td class="grade">28</td><td>6</td></tr>
+        <tr><td>Scienze socio-psicopedagogiche</td><td class="grade">26</td><td>5</td></tr>
+        <tr><td>Basi fisiopatologiche delle malattie</td><td class="grade">28</td><td>6</td></tr>
+        <tr><td>Promozione della salute e sicurezza</td><td class="grade">27</td><td>6</td></tr>
+        <tr><td>Metodologia generale della riabilitazione</td><td class="grade">24</td><td>5</td></tr>
+        <tr><td>Basi anatomo-fisiologiche del corpo umano</td><td class="grade">26</td><td>8</td></tr>
+        <tr><td>Fisioterapia tirocinio I</td><td class="grade">Idoneo</td><td>14</td></tr>
+        <tr><td>Riabilitazione in area neurologica</td><td class="grade">25</td><td>6</td></tr>
+        <tr><td>Riabilitazione in area ortopedica e traumatologica</td><td class="grade">26</td><td>6</td></tr>
+        <tr><td>Riabilitazione in area geriatrica</td><td class="grade">26</td><td>6</td></tr>
+        <tr><td>Riabilitazione in area neuro-traumatologica</td><td class="grade">25</td><td>6</td></tr>
+    </table>
+
+    <div class="summary" id="summary"></div>
+</div>
+
+<script>
+function calcolaMedia() {
+    const rows = document.querySelectorAll("#gradesTable tr");
+    let totaleCFU = 0;
+    let sommaPesi = 0;
+
+    for (let i = 1; i < rows.length; i++) {
+        const voto = parseFloat(rows[i].children[1].innerText);
+        const cfu = parseFloat(rows[i].children[2].innerText);
+
+        if (!isNaN(voto)) {
+            sommaPesi += voto * cfu;
+            totaleCFU += cfu;
+        }
+    }
+
+    const media = (sommaPesi / totaleCFU).toFixed(2);
+
+    document.getElementById("summary").innerHTML =
+        "<strong>CFU Totali:</strong> " + totaleCFU + "<br>" +
+        "<strong>Media Ponderata:</strong> " + media;
+}
+
+calcolaMedia();
+</script>
+
+</body>
+</html>
